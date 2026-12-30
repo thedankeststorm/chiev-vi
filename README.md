@@ -29,6 +29,10 @@
 > **Story mode only.** ScriptHook VI switches every plugin off in any online mode, and we will not help
 > with online use.
 
+# What this fork changes
+- Fixed Relationship ( in Mission and Story ) not working.
+- Fixed Never fall off or fly out ( in Vehicles ) not working.
+
 ## Contents
 
 - [What it does](#what-it-does)
