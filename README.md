@@ -32,6 +32,7 @@
 # What this fork changes
 - Fixed Relationship ( in Mission and Story ) not working.
 - Fixed Never fall off or fly out ( in Vehicles ) not working.
+- You can now teleport with vehicle that you're driving in.
 
 ## Contents
 
