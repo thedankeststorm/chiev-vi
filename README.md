@@ -5,6 +5,7 @@
 - [x] Never wanted fix & remove wanted level factors ( in police menu ):
 
 Never wanted: Will make you lose all wanted levels for good.
+
 Remove wanted level factors: Only heat factors ( appearance, outfit, car ) will be cleared. Wanted level will be kept. This is the same behavior with changing your appearances / outfits / car's color, just without actually changing it.
 
 <p align="center"><img src="docs/chiev-vi-logo-dark.png" alt="Chiev VI mod menu" width="420"></p>
