@@ -1,3 +1,11 @@
+# What this fork changes
+- Fixed Relationship ( in Mission and Story ) not working.
+- Fixed Never fall off or fly out ( in Vehicles ) not working.
+- You can now teleport with the vehicle that you're driving in.
+- Never wanted fix & remove wanted level factors ( in police menu ): 
++ Never wanted: Will make you lose all wanted levels for good.
++ Remove wanted level factors: Only heat factors ( appearance, outfit, car ) will be cleared. Wanted level will be kept.
+
 <p align="center"><img src="docs/chiev-vi-logo-dark.png" alt="Chiev VI mod menu" width="420"></p>
 
 <h1 align="center">Chiev VI</h1>
@@ -28,11 +36,6 @@
 >
 > **Story mode only.** ScriptHook VI switches every plugin off in any online mode, and we will not help
 > with online use.
-
-# What this fork changes
-- Fixed Relationship ( in Mission and Story ) not working.
-- Fixed Never fall off or fly out ( in Vehicles ) not working.
-- You can now teleport with vehicle that you're driving in.
 
 ## Contents
 
