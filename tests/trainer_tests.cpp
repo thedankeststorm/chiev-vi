@@ -2380,8 +2380,65 @@ void TestTeleportKeepsVehicleAndAllOccupants() {
     g_onCall = nullptr;
 }
 
+void TestClearWantedFactors() {
+    Fixture fx(true, false);
+    trainer::Feature* f = fx.t.Find("player.clearwantedfactors");
+    CHECK(f != nullptr && f->cat == trainer::Category::Police);
+    CHECK(f->available && !f->experimental && fx.t.Usable(*f));
+
+    // On foot with distinct local + jurisdiction factions: clears recognition + hides weapons only (no witness/timer/wanted wipe).
+    g_results[H("_0x9AB9EA8A6F0865EC")] = {0x22334455u};
+    g_results[H("_0xDF23DD34C99FFEF8")] = {0x66778899u};
+    g_calls.clear();
+    CHECK(fx.t.Activate("player.clearwantedfactors"));
+    CHECK(Count("_0x765EEACC6CBCDD50") == 3);
+    CHECK(Count("_0xA5A37B524A8B714E") == 3);
+    CHECK(Count("_ABSOLVE_PED_FROM_WITNESSES") == 0);
+    CHECK(Count("_0x26641DC33E7A3E2C") == 0);
+    CHECK(Count("CLEAR_PLAYER_WANTED_LEVEL") == 0);
+    CHECK(Count("SET_VEHICLE_INFLUENCES_WANTED_LEVEL") == 0);
+    CHECK(Count("_HIDE_PED_WEAPONS") == 1);
+
+    // In a vehicle with local == kLaw and juris == 0: clears ped + vehicle recognition once, clears vehicle wanted influence, hides weapons.
+    g_results[H("GET_VEHICLE_PED_IS_USING")] = {kVeh.lo, kVeh.hi};
+    g_results[H("_0x9AB9EA8A6F0865EC")] = {0x11CA4541u};
+    g_results[H("_0xDF23DD34C99FFEF8")] = {0u};
+    fx.Frame();
+    g_calls.clear();
+    CHECK(fx.t.Activate("player.clearwantedfactors"));
+    CHECK(Count("_0x765EEACC6CBCDD50") == 2);  // ped + vehicle for kLaw
+    CHECK(Count("_0xA5A37B524A8B714E") == 2);  // ped + vehicle for kLaw
+    CHECK(Count("_ABSOLVE_PED_FROM_WITNESSES") == 0);
+    CHECK(Count("_0x26641DC33E7A3E2C") == 0);
+    CHECK(Count("CLEAR_PLAYER_WANTED_LEVEL") == 0);
+    CHECK(Count("SET_VEHICLE_INFLUENCES_WANTED_LEVEL") == 1);
+    const Call* vehInf = Last("SET_VEHICLE_INFLUENCES_WANTED_LEVEL");
+    CHECK(vehInf && vehInf->args.size() >= 3 && vehInf->args[0] == kVeh.lo && vehInf->args[1] == kVeh.hi && vehInf->args[2] == 0);
+    CHECK(Count("_HIDE_PED_WEAPONS") == 1);
+
+    // Clear wanted level clears active wanted level only, leaving wanted factors intact.
+    trainer::Feature* cw = fx.t.Find("player.clearwanted");
+    CHECK(cw != nullptr && cw->available && !cw->experimental && fx.t.Usable(*cw));
+    g_calls.clear();
+    CHECK(fx.t.Activate("player.clearwanted"));
+    CHECK(Count("CLEAR_PLAYER_WANTED_LEVEL") == 1);
+    CHECK(Count("_0x765EEACC6CBCDD50") == 0);
+    CHECK(Count("_0xA5A37B524A8B714E") == 0);
+
+    // Never wanted clears both active wanted level and wanted factors.
+    g_results[H("GET_PLAYER_WANTED_LEVEL")] = {3};
+    g_calls.clear();
+    CHECK(fx.t.Set("player.neverwanted", true));
+    CHECK(Count("SET_MAX_WANTED_LEVEL") == 1);
+    CHECK(Count("CLEAR_PLAYER_WANTED_LEVEL") == 1);
+    CHECK(Count("_0x765EEACC6CBCDD50") >= 1);
+    CHECK(Count("_0xA5A37B524A8B714E") >= 1);
+    CHECK(fx.t.Set("player.neverwanted", false));
+}
+
 int main() {
     std::setvbuf(stdout, nullptr, _IONBF, 0);  // a crash still shows the tests that ran
+    std::printf("> TestClearWantedFactors\n"); TestClearWantedFactors();
     std::printf("> TestTeleportKeepsVehicleAndAllOccupants\n"); TestTeleportKeepsVehicleAndAllOccupants();
     std::printf("> TestRelationshipMenuAndGateBytes\n"); TestRelationshipMenuAndGateBytes();
     std::printf("> TestSeatbeltPreventsKnockOffAndWindscreenEject\n"); TestSeatbeltPreventsKnockOffAndWindscreenEject();
