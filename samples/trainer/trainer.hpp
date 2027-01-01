@@ -8399,7 +8399,7 @@ private:
         if (local != 0 && local != kLaw) AU::_0xD2E370F78B14A944(c.ped, local, Ref{});
         Notify("Police attention cleared (" + std::to_string(A::GET_PLAYER_WANTED_LEVEL(c.ped)) + " stars now)");
     }
-    // Full law/factor wipe used by Never wanted (clears recognition, witnesses, timers, vehicle influence, weapons).
+    // Full law/factor wipe used by Never wanted (clears recognition, witnesses, timers, vehicle influence).
     void ClearAllLawRecords(const Ctx& c) {
         static constexpr std::int32_t kLaw = 0x11CA4541;
         const std::int32_t local = exists_("_0x9AB9EA8A6F0865EC") ? AU::_0x9AB9EA8A6F0865EC(c.ped) : 0;
@@ -8425,7 +8425,6 @@ private:
         }
         if (c.inVehicle && Valid(c.veh) && exists_("SET_VEHICLE_INFLUENCES_WANTED_LEVEL"))
             A::SET_VEHICLE_INFLUENCES_WANTED_LEVEL(c.veh, false);
-        if (exists_("_HIDE_PED_WEAPONS")) A::_HIDE_PED_WEAPONS(c.ped, 2, true);
     }
     // Clears recognition factors only (without clearing witnesses, law record timers, or wanted level).
     void ClearWantedFactors(const Ctx& c) {
@@ -8435,6 +8434,13 @@ private:
         std::vector<std::int32_t> factions = {kLaw};
         if (local != 0 && local != kLaw) factions.push_back(local);
         if (juris != 0 && juris != kLaw && juris != local) factions.push_back(juris);
+        if (exists_("_0x0E31A388B1913533")) {
+            // Resets the wanted slot's last-seen appearance snapshots (+0x20/+0x80) and active crime-list snapshots without dropping stars.
+            AU::_0x0E31A388B1913533(c.ped, 0);
+            for (std::int32_t faction : factions) AU::_0x0E31A388B1913533(c.ped, faction);
+        }
+        if (exists_("VI_LAW_CLEAR_VEHICLE_HEAT"))
+            shvi::invoke<std::int32_t>(shvi::sdk::EngineHash("VI_LAW_CLEAR_VEHICLE_HEAT"), c.ped.lo, c.ped.hi);
         for (std::int32_t faction : factions) {
             if (exists_("_0x765EEACC6CBCDD50")) {
                 AU::_0x765EEACC6CBCDD50(c.ped, faction, Ref{});
@@ -8451,7 +8457,6 @@ private:
         }
         if (c.inVehicle && Valid(c.veh) && exists_("SET_VEHICLE_INFLUENCES_WANTED_LEVEL"))
             A::SET_VEHICLE_INFLUENCES_WANTED_LEVEL(c.veh, false);
-        if (exists_("_HIDE_PED_WEAPONS")) A::_HIDE_PED_WEAPONS(c.ped, 2, true);
         Notify("Wanted level factors removed");
     }
     void StepStaminaLock(const Ctx& c, bool on) {
