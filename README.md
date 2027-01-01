@@ -1,10 +1,11 @@
 # What this fork changes
-- Fixed Relationship ( in Mission and Story ) not working.
-- Fixed Never fall off or fly out ( in Vehicles ) not working.
-- You can now teleport with the vehicle that you're driving in.
-- Never wanted fix & remove wanted level factors ( in police menu ): 
-+ Never wanted: Will make you lose all wanted levels for good.
-+ Remove wanted level factors: Only heat factors ( appearance, outfit, car ) will be cleared. Wanted level will be kept.
+- [x] Fixed Relationship ( in Mission and Story ) not working.
+- [x] Fixed Never fall off or fly out ( in Vehicles ) not working.
+- [x] You can now teleport with the vehicle that you're driving in.
+- [x] Never wanted fix & remove wanted level factors ( in police menu ):
+
+Never wanted: Will make you lose all wanted levels for good.
+Remove wanted level factors: Only heat factors ( appearance, outfit, car ) will be cleared. Wanted level will be kept. This is the same behavior with changing your appearances / outfits / car's color, just without actually changing it.
 
 <p align="center"><img src="docs/chiev-vi-logo-dark.png" alt="Chiev VI mod menu" width="420"></p>
 
